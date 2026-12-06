@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ms">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Pengurusan Lead</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap">Pengurusan Lead</div></header>
+<main class="wrap">
+    <section class="card" aria-labelledby="form-title">
+        <h1 id="form-title">Daftar lead</h1>
+        <div id="feedback" role="status" hidden></div>
+        <noscript><p class="error">Aktifkan JavaScript untuk menyimpan dan melihat rekod lead.</p></noscript>
+        <form id="lead-form" method="post">
+            <div class="form-grid">
+                <label class="field">Nama lead<input name="nama" maxlength="120" placeholder="Nama penuh" required></label>
+                <label class="field">No. lead<input name="no_lead" maxlength="40" placeholder="Contoh 012-3456789" required></label>
+                <label class="field">Tarikh masuk<input name="tarikh" type="date" required></label>
+                <label class="field">Nama sales<input name="sales" maxlength="120" placeholder="Nama pegawai jualan" required></label>
+                <label class="field">Jenis rumah<input name="jenis_rumah" maxlength="100" placeholder="Contoh Teres atau Kondominium" required></label>
+                <label class="field">Sudah terima kunci?
+                    <select name="terima_kunci" required>
+                        <option value="">Pilih status</option><option>Ya</option><option>Belum</option>
+                    </select>
+                </label>
+                <label class="field wide">Alamat<textarea name="alamat" rows="2" maxlength="500" placeholder="Alamat rumah" required></textarea></label>
+                <label class="field">Jumlah bajet (RM)<input name="bajet" inputmode="decimal" maxlength="13" placeholder="Contoh 50000.00" required></label>
+                <label class="field">Sumber lead<input name="sumber" maxlength="100" placeholder="Contoh Facebook atau Rujukan" required></label>
+            </div>
+            <button type="submit" disabled>Simpan lead</button>
+        </form>
+    </section>
+    <section class="card" aria-labelledby="list-title">
+        <div class="list-heading"><h2 id="list-title">Senarai lead</h2><span id="count"></span></div>
+        <p id="list-message" class="muted" role="status">Memuatkan rekod…</p>
+        <div id="table-wrap" class="table-wrap" role="region" aria-labelledby="list-title" tabindex="0" hidden>
+            <table>
+                <thead><tr>
+                    <th scope="col">Nama lead</th><th scope="col">No. lead</th><th scope="col">Tarikh masuk</th>
+                    <th scope="col">Nama sales</th><th scope="col">Alamat</th><th scope="col">Jenis rumah</th>
+                    <th scope="col">Sudah terima kunci?</th><th scope="col">Jumlah bajet (RM)</th><th scope="col">Sumber lead</th>
+                </tr></thead>
+                <tbody id="lead-rows"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>
